@@ -1,6 +1,6 @@
 ##Lab Review
 
-### Working with ``NSOperationQueue`` in being able to apply three(3) filters to an image provided to the student.
+### Working with ``NSOperationQueue`` in being able to apply three(3) filters to an image.
 
 * Read through the instructions, briefly describe what the application is intended to do.  
   
@@ -42,8 +42,43 @@ The solution:
 ```  
 
 **(1)** Create the ``NSOperationQueue`` object.  This object will regulate the concurrent execution of operations.  It acts as a priority queue where operations are executed in a first-in-first-out manner.  Instead of creating a ``NSOperation`` object and adding it to this just made ``NSOperationQueue`` object, we will execute the ``addOperationWithBlock:`` method on our ``NSOperationQueue`` object.  
+  
+  
 **(2)** Calling the ``addOperationWithBlock:`` method, whereas the argument to this method takes in a block that doesn't return anything and doesn't have any parameters.  Here is where we perform the filter on our image as it will add this particular operation TO the ``NSOperationQueue`` object above.  THIS is running on the background thread.  
-**(3)** Now that we performed the filter process on a different thread we want to update our ``UIImageView`` with this filtered image.  We do so by performing this change back on the main thread calling on the ``addOperationWithBlock:`` method on the ``mainQueue``.  In this block of code is where we change the ``self.imageView.image`` to equal the ``filtered`` image.
+  
+  
+**(3)** Now that we performed the filter process on a different thread we want to update our ``UIImageView`` with this filtered image.  We do so by performing this change back on the main thread calling on the ``addOperationWithBlock:`` method on the ``mainQueue``.  In this block of code is where we change the ``self.imageView.image`` to equal the ``filtered`` image.  
+  
+
+##MBProgressHud implementation
+* Working with ``MBProgressHUD``, this is the same solution above (only difference is the ``MBProgressHUD`` cocoapod).  
+```obj-c
+- (IBAction)vignetterTapped:(id)sender {
+    
+    UIImage *nonFiltered = [UIImage imageNamed:@"Mickey.jpg"];
+    
+    NSOperationQueue *myQueue = [[NSOperationQueue alloc] init];
+    
+    [MBProgressHUD showHUDAddedTo:self.view animated:YES];          // ONLY CHANGE FROM BEFORE
+ 
+    [myQueue addOperationWithBlock:^{
+        
+        UIImage *filtered = [nonFiltered imageWithFilter: UIImageFilterTypeVignette];
+        
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            
+            [MBProgressHUD hideHUDForView:self.view animated:YES];  // ONLY CHANGE FROM BEFORE
+
+            self.imageView.image = filtered;
+        }];
+    }];
+}
+``` 
+
+
+
+
+
  
 
 
