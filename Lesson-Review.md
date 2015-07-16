@@ -4,7 +4,7 @@
 
 * Read through the instructions, briefly describe what the application is intended to do.  
   
-* Run the app, the ``vignetterTapped:`` method is the only one hooked up right now (provided to the student).  Tap the appropriate button and show them how SLOW it is.  In tapping the ``Vignette`` button, it holds up the ENTIRE app, we can't click anything else.. we can't cancel and we can't click any other button.  We're held up until the ``vignetterTapped:`` method is done doing what it is intended to do.  
+* Run the app, the ``vignetterTapped:`` method is the only one hooked up right now (provided to the student).  Tap the appropriate button and show them how SLOWWWW it is.  In tapping the ``Vignette`` button, it holds up the ENTIRE app, we're held up until the ``vignetterTapped:`` method is done doing what it is intended to do.  
  * **ASK THE STUDENTS WHY THEY THINK THAT IS?:** _We are running this method on the main thread and it's a heavy operation, it's holding everything up.  It belongs on a background thread._    
  * **WHAT IS THE SOLUTION?:** _In order to make apps snappy and not have this effect above, we need to offload as much unnecessary work to the background (which in this case is filtering this image) as possible. We will work with_ ``NSOperationQueue`` _and implement the_ ``addOperationWithBlock:`` _method on_ ``NSOperationQueue``.  
   
@@ -19,8 +19,31 @@
 **(1)** Leave this as the first item in the method.  We first want to get a hold of the unfiltered image.  
 **(2)** This filtering process should be done on a background thread!  So lets do that (done below).  
 **(3)** This changing of the image property on the ``UIImageView`` object should be done on the main thread (done below).  
- * **ASK THE STUDENTS HOW WE GO ABOUT ADDING THIS FILTERING PROCESS TO A BACKGROUND THREAD?  IN DOING SO, ASK THE STUDENTS IF WE SHOULD ALSO CHANGE THE VIEW'S IMAGE HERE ON THE SAME THREAD.** _We will offload the filtering method to the background and change the UI on the main thread._ **WHY?** _We do so to make the app snappy, as we originally saw when we first ran the app - it would hold up everything when everything was done on the main thread.  We only want to change the UI objects on our main thread and offload the heavy, unnecessary work to the background (such as making network requests, and filtering images)._
+ * **ASK THE STUDENTS HOW WE GO ABOUT ADDING THIS FILTERING PROCESS TO A BACKGROUND THREAD?  IN DOING SO, ASK THE STUDENTS IF WE SHOULD ALSO CHANGE THE VIEW'S IMAGE HERE ON THIS SAME BACKGROUND THREAD.** _We will offload the filtering method to the background and change the UI on the main thread._ **WHY?** _We do so to make the app snappy, as we originally saw when we first ran the app - it would hold up everything when everything was done on the main thread.  We only want to change the UI objects on our main thread and offload the heavy, unnecessary work to the background (such as making network requests, and filtering images)._  
 
+The solution:  
+```obj-c
+- (IBAction)vignetterTapped:(id)sender {
+    
+    UIImage *nonFiltered = [UIImage imageNamed:@"Mickey.jpg"];
+
+    NSOperationQueue *myQueue = [[NSOperationQueue alloc] init]; //1
+    
+    [myQueue addOperationWithBlock:^{                            //2
+        
+        UIImage *filtered = [nonFiltered imageWithFilter: UIImageFilterTypeVignette];
+    
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{   //3
+            
+            self.imageView.image = filtered;
+        }];
+    }];
+}
+```  
+
+**(1)** Create the ``NSOperationQueue`` object.  This object will regulate the concurrent execution of operations.  It acts as a priority queue where operations are executed in a first-in-first-out manner.  Instead of creating a ``NSOperation`` object and adding it to this just made ``NSOperationQueue`` object, we will execute the ``addOperationWithBlock:`` method on our ``NSOperationQueue`` object.  
+**(2)** Calling the ``addOperationWithBlock:`` method, whereas the argument to this method takes in a block that doesn't return anything and doesn't have any parameters.  Here is where we perform the filter on our image as it will add this particular operation TO the ``NSOperationQueue`` object above.  THIS is running on the background thread.  
+**(3)** Now that we performed the filter process on a different thread we want to update our ``UIImageView`` with this filtered image.  We do so by performing this change back on the main thread calling on the ``addOperationWithBlock:`` method on the ``mainQueue``.  In this block of code is where we change the ``self.imageView.image`` to equal the ``filtered`` image.
  
 
 
