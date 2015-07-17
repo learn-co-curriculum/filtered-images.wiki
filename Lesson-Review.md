@@ -7,7 +7,7 @@
 * Run the app, the ``vignetterTapped:`` method is the only one hooked up right now (provided to the student).  Tap the appropriate button and show them how SLOWWWW it is.  In tapping the ``Vignette`` button, it holds up the ENTIRE app, we're held up until the ``vignetterTapped:`` method is done doing what it is intended to do.  
  * **ASK THE STUDENTS WHY THEY THINK THAT IS?:** _We are running this method on the main thread and it's a heavy operation, it's holding everything up.  It belongs on a background thread._    
  * **WHAT IS THE SOLUTION?:** _In order to make apps snappy and not have this effect above, we need to offload as much unnecessary work to the background (which in this case is filtering this image) as possible. We will work with_ ``NSOperationQueue`` _and implement the_ ``addOperationWithBlock:`` _method on_ ``NSOperationQueue``.  
- * **WHAT IS** ``NSOperationQueue``**?*?? ``NSOperationQueue`` _is a class which regulates the execution of a set of_ ``NSOperation`` _objects.  After being added to a queue, an operation remains in that queue until it is explicitly canceled or finishes executing its task.  Operations are organized according to priority levels and dependencies and are executed accordingly._
+ * **WHAT IS NSOperationQueue?** ``NSOperationQueue`` _is a class which regulates the execution of a set of_ ``NSOperation`` _objects.  After being added to a queue, an operation remains in that queue until it is explicitly canceled or finishes executing its task.  Operations are organized according to priority levels and dependencies and are executed accordingly._
   
 * This is what's provided to the student:  
 ```obj-c
