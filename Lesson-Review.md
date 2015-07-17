@@ -60,11 +60,11 @@ The solution:
     
     UIImage *nonFiltered = [UIImage imageNamed:@"Mickey.jpg"];
     
-    NSOperationQueue *myQueue = [[NSOperationQueue alloc] init];
+    NSOperationQueue *operationQueue = [[NSOperationQueue alloc] init];
     
     [MBProgressHUD showHUDAddedTo:self.view animated:YES];          // ONLY CHANGE FROM BEFORE
  
-    [myQueue addOperationWithBlock:^{
+    [operationQueue addOperationWithBlock:^{
         
         UIImage *filtered = [nonFiltered imageWithFilter: UIImageFilterTypeVignette];
         
