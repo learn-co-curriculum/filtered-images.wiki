@@ -30,13 +30,13 @@ The solution:
     
     UIImage *nonFiltered = [UIImage imageNamed:@"Mickey.jpg"];
 
-    NSOperationQueue *myQueue = [[NSOperationQueue alloc] init]; //1
+    NSOperationQueue *operationQueue = [[NSOperationQueue alloc] init]; //1
     
-    [myQueue addOperationWithBlock:^{                            //2
+    [operationQueue addOperationWithBlock:^{ //2
         
         UIImage *filtered = [nonFiltered imageWithFilter: UIImageFilterTypeVignette];
     
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{   //3
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{ //3
             
             self.imageView.image = filtered;
         }];
