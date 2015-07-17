@@ -1,6 +1,6 @@
 ##Lab Review
 
-### Working with ``NSOperationQueue`` in being able to apply three(3) filters to an image.
+### Working with ``NSOperationQueue``
 
 * Read through the instructions, briefly describe what the application is intended to do.  
   
