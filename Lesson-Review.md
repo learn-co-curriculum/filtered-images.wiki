@@ -14,9 +14,9 @@
 * This is what's provided to the student:  
 ```obj-c
 - (IBAction)vignetterTapped:(id)sender {
-    UIImage *nonFiltered = [UIImage imageNamed:@"Mickey.jpg"];                   // (1)
+    UIImage *nonFiltered = [UIImage imageNamed:@"Mickey.jpg"]; // (1)
     UIImage *filtered = [nonFiltered imageWithFilter:UIImageFilterTypeVignette]; // (2)
-    self.imageView.image = filtered;                                             // (3)
+    self.imageView.image = filtered; // (3)
 }
 ```  
 **(1)** Leave this as the first item in the method.  We first want to get a hold of the unfiltered image.  
