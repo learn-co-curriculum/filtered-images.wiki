@@ -62,7 +62,7 @@ The solution:
     
     NSOperationQueue *operationQueue = [[NSOperationQueue alloc] init];
     
-    [MBProgressHUD showHUDAddedTo:self.view animated:YES];          // ONLY CHANGE FROM BEFORE
+    [MBProgressHUD showHUDAddedTo:self.view animated:YES]; // ONLY CHANGE FROM BEFORE
  
     [operationQueue addOperationWithBlock:^{
         
@@ -70,7 +70,7 @@ The solution:
         
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             
-            [MBProgressHUD hideHUDForView:self.view animated:YES];  // ONLY CHANGE FROM BEFORE
+            [MBProgressHUD hideHUDForView:self.view animated:YES]; // ONLY CHANGE FROM BEFORE
 
             self.imageView.image = filtered;
         }];
