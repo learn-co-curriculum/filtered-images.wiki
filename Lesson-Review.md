@@ -76,4 +76,66 @@ The solution:
         }];
     }];
 }
-``` 
+```  
+  
+##FINISHED PRODUCT (ALL THE CODE):##
+```obj-c
+#import "FISViewController.h"
+#import <UIImage+Filters.h>
+#import <MBProgressHUD.h>
+
+@interface FISViewController ()
+@property (strong, nonatomic) IBOutlet UIImageView *imageView;
+- (IBAction)vignetterTapped:(id)sender;
+- (IBAction)sepiaTapped:(id)sender;
+- (IBAction)invertedTapped:(id)sender;
+
+@end
+
+@implementation FISViewController
+
+- (void)viewDidLoad {
+    
+    [super viewDidLoad];
+    self.imageView.image = [UIImage imageNamed:@"Mickey.jpg"];
+}
+
+- (void)applyFilterToImageUsingFilterType:(UIImageFilterType)type {
+    
+    UIImage *nonFiltered = [UIImage imageNamed:@"Mickey.jpg"];
+    
+    NSOperationQueue *operationQueue = [[NSOperationQueue alloc] init];
+    
+    [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+    
+    [operationQueue addOperationWithBlock:^{
+        
+        UIImage *filtered = [nonFiltered imageWithFilter:type];
+        
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            
+            [MBProgressHUD hideHUDForView:self.view animated:YES];
+            
+            self.imageView.image = filtered;
+        }];
+    }];
+}
+
+- (IBAction)vignetterTapped:(id)sender {
+    
+    [self applyFilterToImageUsingFilterType:UIImageFilterTypeVignette];
+}
+
+- (IBAction)sepiaTapped:(id)sender {
+    
+    [self applyFilterToImageUsingFilterType:UIImageFilterTypeSepia];
+}
+
+- (IBAction)invertedTapped:(id)sender {
+    
+    [self applyFilterToImageUsingFilterType:UIImageFilterTypeColorInvert];
+}
+
+
+@end
+```
