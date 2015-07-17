@@ -44,7 +44,7 @@ The solution:
 }
 ```  
 
-**(1)** Create the ``NSOperationQueue`` object.  This object will regulate the concurrent execution of operations.  It acts as a priority queue where operations are roughly executed in a first-in-first-out manner with higher-priority ones going first in front of the lower-priority ones.  Instead of creating a ``NSOperation`` object and adding it to this just made ``NSOperationQueue`` object, we will execute the ``addOperationWithBlock:`` method on our ``NSOperationQueue`` object.  
+**(1)** Create the ``NSOperationQueue`` object.  This object will regulate the concurrent execution of operations.  It acts as a priority queue where operations are roughly executed in a first-in-first-out manner with higher-priority ones going first in front of the lower-priority ones.  Instead of creating a ``NSOperation`` object and adding it to this just made ``NSOperationQueue`` object, we will execute the ``addOperationWithBlock:`` method on our ``NSOperationQueue`` object.  The ``NSQualityOfService`` property on ``NSOperationQueue`` is set to ``NSOperationQualityOfServiceBackground`` which means what?  Background QualityOfService will run in the most efficient manner while giving the most deference to higher QualityOfService work.  In general, the user is unaware that this work is even happening.
   
   
 **(2)** Calling the ``addOperationWithBlock:`` method, whereas the argument to this method takes in a block that doesn't return anything and doesn't have any parameters.  Here is where we perform the filter on our image as it will add this particular operation TO the ``NSOperationQueue`` object above.  THIS is running on the background thread.  
